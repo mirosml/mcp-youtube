@@ -1,3 +1,5 @@
+<img src="icon.png" alt="" width="96">
+
 # YouTube MCP
 
 Lets your AI search YouTube and manage **your own** channel. Free, open source, no dependencies, and it runs entirely on your computer.

@@ -8,6 +8,7 @@
   "author": {
     "name": "mcp-youtube contributors"
   },
+  "icon": "icon.png",
   "license": "MIT",
   "keywords": [
     "youtube",
