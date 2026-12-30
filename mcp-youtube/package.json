@@ -1,0 +1,30 @@
+{
+  "name": "mcp-youtube",
+  "version": "1.0.0",
+  "description": "Local MCP server: search YouTube and manage your own channel from any AI app that supports MCP.",
+  "license": "MIT",
+  "private": true,
+  "type": "commonjs",
+  "main": "src/index.js",
+  "bin": {
+    "mcp-youtube": "src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "youtube",
+    "youtube-shorts",
+    "ai"
+  ]
+}
