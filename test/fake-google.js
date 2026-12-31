@@ -2,7 +2,7 @@
 const http = require('node:http');
 const crypto = require('node:crypto');
 module.exports = function fake() {
-  const F = { seen: [], tokens: new Set(['A0']), n: 0, received: null, cuts: 0, quota: false, revoked: false, scopes: null,
+  const F = { seen: [], tokens: new Set(['A0']), n: 0, received: null, cuts: 0, quota: false, empty: false, revoked: false, scopes: null,
     video: { id: 'myVideo0001', snippet: { title: 'Old title', description: 'keep me', tags: ['a'], categoryId: '20', channelId: 'UC' + 'm'.repeat(22), channelTitle: 'My channel', publishedAt: '2026-01-01T00:00:00Z', defaultAudioLanguage: 'fr' }, status: { privacyStatus: 'private', embeddable: false, license: 'youtube' }, contentDetails: { duration: 'PT1H2M3S' }, statistics: { viewCount: '5' } } };
   const s = http.createServer(async (req, res) => {
     const m = []; const u = new URL(req.url, 'http://x'), p = u.pathname, q = u.searchParams;
@@ -45,7 +45,7 @@ module.exports = function fake() {
       'POST comments': () => ({ id: 'C1.2', snippet: { textDisplay: 'ok' } }), 'POST commentThreads': () => ({ snippet: { topLevelComment: { id: 'C2', snippet: {} } } }), 'POST comments/setModerationStatus': () => null,
       'GET captions': () => ({ items: [{ id: 'CC1', snippet: { language: 'fr', trackKind: 'ASR', status: 'serving' } }] }), 'GET captions/CC1': () => '1\n00:00:01,000 --> 00:00:02,000\nMy <i>text</i>\n\n2\n00:01:05,000 --> 00:01:06,000\nis mine\n',
     }[k];
-    if (!R) return say(404, { error: { message: 'Not found', errors: [{ reason: 'notFound' }] } });
+    if (!R || (F.empty && k === 'GET playlistItems')) return say(404, { error: { message: 'Not found', errors: [{ reason: 'notFound' }] } });
     const v = R(); return v === null ? (res.writeHead(204), res.end()) : say(200, v);
   });
   return new Promise(ok => s.listen(0, '127.0.0.1', () => { F.url = `http://127.0.0.1:${s.address().port}`; F.close = () => { s.closeAllConnections(); s.close(); }; ok(F); }));

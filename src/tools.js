@@ -86,7 +86,11 @@ async function get_channel({ channel, max = 10, page }) {
   if (!c) throw new UserError('Channel not found.');
   return { ...asChannel(c), latest_videos: Number(c.statistics?.videoCount) ? await playlistItems(c.contentDetails.relatedPlaylists.uploads, max, page) : { videos: [] } };
 }
-const my_videos = async ({ max = 25, page }) => playlistItems((await mine('contentDetails')).contentDetails.relatedPlaylists.uploads, max, page);
+async function my_videos({ max = 25, page }) {
+  const uploaded = (await mine('contentDetails')).contentDetails.relatedPlaylists.uploads;
+  // YouTube answers "not found" as long as nothing was ever uploaded.
+  try { return await playlistItems(uploaded, max, page); } catch (e) { if (e instanceof UserError && e.code === 404 && !page) return { total: 0, videos: [] }; throw e; }
+}
 async function get_comments({ video, order = 'newest', held = false, max = 20, page }) {
   const r = await G.api('commentThreads', { part: 'snippet,replies', ...(video ? { videoId: videoId(video) } : { allThreadsRelatedToChannelId: (await mine('id')).id }), order: order === 'newest' ? 'time' : 'relevance',
     moderationStatus: held ? 'heldForReview' : undefined, textFormat: 'plainText', maxResults: max, pageToken: page });

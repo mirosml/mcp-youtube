@@ -1,6 +1,6 @@
 {
   "name": "mcp-youtube",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Local MCP server: search YouTube and manage your own channel from any AI app that supports MCP.",
   "license": "MIT",
   "private": true,
@@ -17,7 +17,7 @@
   },
   "scripts": {
     "start": "node src/index.js",
-    "test": "node --test test/"
+    "test": "node --test"
   },
   "keywords": [
     "mcp",

@@ -34,7 +34,7 @@ function mp4(f, size) {
 function mkv(f, size) {
   const b = read(f, 0, Math.min(size, 8e6)), r = {}, shown = {};
   const vint = (i, keep) => { let n = 1, m = 0x80; while (n <= 8 && !(b[i] & m)) { n++; m >>= 1; } let v = keep ? b[i] : b[i] & (m - 1), ones = v === m - 1; for (let k = 1; k < n; k++) { v = v * 256 + b[i + k]; ones &&= b[i + k] === 255; } return { v, n, unknown: ones }; };
-  const uint = (i, n) => { let v = 0; for (let k = 0; k < n; k++) v = v * 256 + b[i + k]; return v; };
+  const uint = (i, n) => { if (n > 8) return NaN; let v = 0; for (let k = 0; k < n; k++) v = v * 256 + b[i + k]; return v; };
   let scale = 1e6, duration;
   (function walk(i, end) {
     while (i + 2 < end) {

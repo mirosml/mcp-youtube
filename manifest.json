@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "mcp-youtube",
   "display_name": "YouTube",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search YouTube and manage your own channel.",
   "long_description": "Search, statistics, video and Shorts uploads, titles, thumbnails, comments and playlists. Everything runs on your computer, with your own free Google credentials.",
   "author": {

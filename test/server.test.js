@@ -48,6 +48,13 @@ test('reading', async () => {
   assert.equal((await a.call('get_transcript', { video: 'publicvid01', language: 'fr' })).text, 'hello fr');
   assert.match((await a.call('get_transcript', { video: 'blocked0001' })).error, /refuses/);
 });
+test('channel without any video: empty list, not an error', async () => {
+  google.empty = true; assert.deepEqual(await a.call('my_videos', {}), { total: 0, videos: [] }); google.empty = false;
+});
+test('damaged WebM: answers at once', async () => {
+  const c = path.join(d, 'damaged.webm'); fs.writeFileSync(c, Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3, 0x80, 0xb0, 0x01, 0x10, 0, 0, 0, 0, 0, 0]), Buffer.alloc(40)]));
+  const t = Date.now(); assert.equal((await a.call('inspect_video', { path: c })).youtube_format, 'unknown'); assert.ok(Date.now() - t < 2000);
+});
 test('upload: refused files, cuts then resume without loss, original kept', async () => {
   const base = { format: 'short', title: 'My Short', made_for_kids: false }, secret = path.join(d, 'secret.mp4'); fs.writeFileSync(secret, 'this is a password, not a video at all');
   assert.match((await a.call('upload_video', { path: secret, ...base })).error, /not a recognized video/);
